@@ -1,6 +1,7 @@
 # Allowlist: only the plugin sources go into the repository.
 /*
 !/.gitignore
+!/.github/
 !/README.md
 !/LICENSE
 !/package.json

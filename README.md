@@ -2,6 +2,8 @@
 
 **A Stream Deck plugin that tells you when Claude is waiting for you.**
 
+[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/tobi_mit_1000_ideen)
+
 You hand Claude a task and get back to your own work while it thinks. Then Claude needs your OK to run a command, or has a quick question, and nothing happens. Claude waits, you keep working, and twenty minutes later your project hasn't moved.
 
 Session Control puts every Claude Code session on its own Stream Deck key. The moment Claude needs an approval or has a question, the key blinks red. One press opens exactly that chat in the Claude desktop app.
@@ -64,6 +66,10 @@ node scripts/make-media.mjs                                       # regenerates 
 | `src/render.js` | Key images (SVG) |
 | `src/hooks.js` | Installs / removes the hooks in `~/.claude/settings.json` |
 | `io.sessioncontrol.claudecode.sdPlugin/` | Manifest, property inspectors, icons, profile |
+
+## Support
+
+Session Control is free. If it saves you time, you can buy me a coffee on [Ko-fi](https://ko-fi.com/tobi_mit_1000_ideen). Bug reports and ideas are welcome as [issues](../../issues).
 
 ## Disclaimer
 
