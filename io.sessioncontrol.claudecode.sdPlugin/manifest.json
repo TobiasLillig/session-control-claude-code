@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "io.sessioncontrol.claudecode",
+  "Name": "Session Control for Claude Code",
+  "Version": "1.0.0.0",
+  "Author": "Tobi mit 1000 Ideen",
+  "Description": "Shows the status of your Claude Code sessions (desktop app) and opens a session at the press of a key.",
+  "Category": "Session Control for Claude Code",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "20",
+    "Debug": "disabled"
+  },
+  "Actions": [
+    {
+      "UUID": "io.sessioncontrol.claudecode.session",
+      "Name": "Claude Session",
+      "Tooltip": "Status of one session. Several keys = several sessions (filled row by row). Press to open the chat.",
+      "Icon": "imgs/session",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/session-key",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "ui/session.html"
+    },
+    {
+      "UUID": "io.sessioncontrol.claudecode.waiting",
+      "Name": "Claude Waiting",
+      "Tooltip": "Shows how many sessions are waiting for you. Press to jump to the one waiting longest; what happens when nothing waits is configurable.",
+      "Icon": "imgs/waiting",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/waiting-key",
+          "ShowTitle": false
+        }
+      ],
+      "PropertyInspectorPath": "ui/waiting.html"
+    },
+    {
+      "UUID": "io.sessioncontrol.claudecode.back",
+      "Name": "Claude Back",
+      "Tooltip": "Switches back to the previous Stream Deck profile (for the Claude profile).",
+      "Icon": "imgs/back",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/back-key",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ],
+  "Profiles": [
+    {
+      "Name": "profiles/Claude",
+      "DeviceType": 0,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true
+    }
+  ]
+}

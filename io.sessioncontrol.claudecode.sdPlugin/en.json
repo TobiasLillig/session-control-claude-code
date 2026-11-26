@@ -1,0 +1,17 @@
+{
+  "Localization": {
+    "Description": "Shows the status of your Claude Code sessions (desktop app) and opens a session at the press of a key.",
+    "io.sessioncontrol.claudecode.session": {
+      "Name": "Claude Session",
+      "Tooltip": "Status of one session. Several keys = several sessions (filled row by row). Press to open the chat."
+    },
+    "io.sessioncontrol.claudecode.waiting": {
+      "Name": "Claude Waiting",
+      "Tooltip": "Shows how many sessions are waiting for you. Press to jump to the one waiting longest; what happens when nothing waits is configurable."
+    },
+    "io.sessioncontrol.claudecode.back": {
+      "Name": "Claude Back",
+      "Tooltip": "Switches back to the previous Stream Deck profile (for the Claude profile)."
+    }
+  }
+}

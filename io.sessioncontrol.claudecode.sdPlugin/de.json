@@ -1,0 +1,17 @@
+{
+  "Localization": {
+    "Description": "Zeigt den Status deiner Claude-Code-Sessions (Desktop-App) und springt per Tastendruck in die Session.",
+    "io.sessioncontrol.claudecode.session": {
+      "Name": "Claude Session",
+      "Tooltip": "Status einer Session. Mehrere Tasten = mehrere Sessions (Reihenfolge: Zeile für Zeile). Drücken springt in den Chat."
+    },
+    "io.sessioncontrol.claudecode.waiting": {
+      "Name": "Claude Wartende",
+      "Tooltip": "Zeigt, wie viele Sessions auf dich warten. Drücken springt zur am längsten wartenden; was ohne wartende Session passiert, ist einstellbar."
+    },
+    "io.sessioncontrol.claudecode.back": {
+      "Name": "Claude Zurück",
+      "Tooltip": "Wechselt zurück zum vorherigen Stream-Deck-Profil (für das Claude-Profil)."
+    }
+  }
+}

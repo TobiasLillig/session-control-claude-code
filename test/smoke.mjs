@@ -1,0 +1,11 @@
+import { SessionStore } from "../src/sessions.js";
+import { sessionImage, overviewImage } from "../src/render.js";
+const s = new SessionStore();
+console.log("seeded:", s.list().map(x => `${x.title} [${x.state}] ${x.localId}`));
+const id = "3551f5f2-97f9-49d9-8283-53f55b6f77d2", host = "local_8b156b78-a3ed-476a-bf72-9b0b8ddd0af1";
+const step = (ev, extra={}) => { s.handleHook({ session_id: id, hook_event_name: ev, ...extra }, host); const x = s.sessions.get(id); console.log(ev.padEnd(18), x.state, "|", x.detail, "|", x.title); };
+step("UserPromptSubmit"); step("PreToolUse", { tool_name: "Bash" }); step("PermissionRequest", { tool_name: "Bash" });
+step("PreToolUse", { tool_name: "Read", agent_id: "sub1" }); step("PostToolUse", { tool_name: "Bash" });
+step("PreToolUse", { tool_name: "AskUserQuestion" }); step("PostToolUse"); step("Stop");
+console.log("waiting:", s.waiting().length, "img bytes:", sessionImage(s.sessions.get(id), { blinkOn: true, slot: 0 }).length, overviewImage({waiting:2,working:1,done:0,oldestWaitingSince:Date.now()-90000},{blinkOn:true}).slice(0,40));
+process.exit(0);

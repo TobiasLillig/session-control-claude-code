@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="pi.css" />
+</head>
+<body>
+	<div class="row">
+		<label for="size" data-i18n="font"></label>
+		<select id="size">
+			<option value="normal" data-i18n="normal"></option>
+			<option value="large" data-i18n="large"></option>
+		</select>
+	</div>
+	<div class="row" style="align-items: flex-start">
+		<label data-i18n="show"></label>
+		<div class="checks">
+			<label><input type="checkbox" id="meta" /> <span data-i18n="meta"></span></label>
+			<label><input type="checkbox" id="context" /> <span data-i18n="context"></span></label>
+			<label><input type="checkbox" id="detail" /> <span data-i18n="detail"></span></label>
+			<label><input type="checkbox" id="waitTime" /> <span data-i18n="waitTime"></span></label>
+		</div>
+	</div>
+	<p data-i18n="note"></p>
+	<div id="setup"></div>
+
+<script src="pi.js"></script>
+<script>
+	// Keep in sync with SESSION_DEFAULTS in src/render.js.
+	const DEFAULTS = { meta: true, context: true, detail: true, waitTime: true, size: "normal" };
+	const CHECKS = ["meta", "context", "detail", "waitTime"];
+	const size = document.getElementById("size");
+
+	PI.start(
+		{
+			de: {
+				font: "Schrift", normal: "Normal", large: "Groß", show: "Anzeigen",
+				meta: "Modell · Effort · Modus", context: "Kontext-Auslastung (Balken + %)",
+				detail: "Detailzeile (Werkzeug, „still seit …“)", waitTime: "Wartezeit bei WARTET",
+				note: "Name und Zustand stehen immer auf der Taste. Die Einstellungen gelten nur für diese Taste. Drücken springt in die Session.",
+			},
+			en: {
+				font: "Text size", normal: "Normal", large: "Large", show: "Show",
+				meta: "Model · effort · mode", context: "Context usage (bar + %)",
+				detail: "Detail line (tool, “idle for …”)", waitTime: "Waiting time on WAITING",
+				note: "Name and state are always shown. These settings apply to this key only. Pressing the key opens the session.",
+			},
+		},
+		(settings) => {
+			const s = { ...DEFAULTS, ...settings };
+			size.value = s.size === "large" ? "large" : "normal";
+			for (const k of CHECKS) document.getElementById(k).checked = s[k] !== false;
+		},
+	);
+
+	function save() {
+		PI.settings.size = size.value;
+		for (const k of CHECKS) PI.settings[k] = document.getElementById(k).checked;
+		PI.save();
+	}
+	size.addEventListener("change", save);
+	for (const k of CHECKS) document.getElementById(k).addEventListener("change", save);
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Allowlist: only the plugin sources go into the repository.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/package.json
+!/package-lock.json
+!/src/
+!/scripts/
+!/test/
+!/media/
+!/io.sessioncontrol.claudecode.sdPlugin/
+
+# Build output and runtime files inside the plugin folder
+/io.sessioncontrol.claudecode.sdPlugin/bin/plugin.js
+/io.sessioncontrol.claudecode.sdPlugin/logs/

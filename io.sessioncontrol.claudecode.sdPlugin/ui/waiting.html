@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="pi.css" />
+</head>
+<body>
+	<div class="row" id="waitRow">
+		<label for="onWaiting" data-i18n="waitLabel"></label>
+		<select id="onWaiting">
+			<option value="jump" data-i18n="optJump"></option>
+			<option value="profile" data-i18n="optWaitProfile"></option>
+		</select>
+	</div>
+	<div class="row">
+		<label for="idle" data-i18n="idleLabel"></label>
+		<select id="idle">
+			<option value="profile" data-i18n="optProfile"></option>
+			<option value="last" data-i18n="optLast"></option>
+			<option value="none" data-i18n="optNone"></option>
+		</select>
+	</div>
+	<div class="row" id="pageRow">
+		<label for="page" data-i18n="pageLabel"></label>
+		<select id="page">
+			<option value="" data-i18n="pageLast"></option>
+		</select>
+	</div>
+	<p id="pageHint" data-i18n="pageHint"></p>
+	<p id="hint"></p>
+	<p data-i18n="note"></p>
+	<div id="setup"></div>
+
+<script src="pi.js"></script>
+<script>
+	const idle = document.getElementById("idle");
+	const onWaiting = document.getElementById("onWaiting");
+	const waitRow = document.getElementById("waitRow");
+	const page = document.getElementById("page");
+	const pageRow = document.getElementById("pageRow");
+	const pageHint = document.getElementById("pageHint");
+	const hint = document.getElementById("hint");
+	let pagesFilled = false;
+
+	function show(settings) {
+		if (!pagesFilled) {
+			for (let i = 1; i <= 10; i++) page.add(new Option(PI.t("pageN") + " " + i, String(i)));
+			pagesFilled = true;
+		}
+		idle.value = settings.idle || "profile";
+		onWaiting.value = settings.onWaiting || "jump";
+		page.value = settings.page ? String(settings.page) : "";
+		hint.textContent = settings.inProfile ? PI.t("inProfile") : "";
+		waitRow.hidden = !!settings.inProfile;
+		const usesProfile = !settings.inProfile && (idle.value === "profile" || onWaiting.value === "profile");
+		pageRow.hidden = pageHint.hidden = !usesProfile;
+	}
+
+	PI.start(
+		{
+			de: {
+				waitLabel: "Wenn etwas wartet", optJump: "Direkt zur wartenden Session springen",
+				optWaitProfile: "Claude-Profil auf dem Deck öffnen",
+				idleLabel: "Wenn nichts wartet", optProfile: "Claude-Profil auf dem Deck öffnen",
+				optLast: "Letzte Session in der App öffnen", optNone: "Nichts tun",
+				pageLabel: "Seite", pageLast: "Zuletzt gezeigte Seite", pageN: "Seite",
+				pageHint: "Seiten legst du im Claude-Profil selbst an (Stream-Deck-Programm, Profil „Claude“, Seite hinzufügen). Eigene andere Profile darf ein Plugin laut Elgato nicht öffnen.",
+				inProfile: "Diese Taste liegt im Claude-Profil: Ohne wartende Session geht es zurück zum vorherigen Profil.",
+				note: "Ist nichts am Warten, aber eine Session fertig, springt die Taste zur zuletzt fertigen.",
+			},
+			en: {
+				waitLabel: "When something waits", optJump: "Jump straight to the waiting session",
+				optWaitProfile: "Open the Claude profile on the deck",
+				idleLabel: "When nothing waits", optProfile: "Open the Claude profile on the deck",
+				optLast: "Open the last session in the app", optNone: "Do nothing",
+				pageLabel: "Page", pageLast: "Page shown last", pageN: "Page",
+				pageHint: "Add pages to the Claude profile yourself (Stream Deck app, profile “Claude”, add page). Elgato does not allow plugins to open your other profiles.",
+				inProfile: "This key is inside the Claude profile: with no waiting session it returns to the previous profile.",
+				note: "If nothing is waiting but a session is done, the key jumps to the most recent one.",
+			},
+		},
+		show,
+	);
+
+	idle.addEventListener("change", () => {
+		PI.settings.idle = idle.value;
+		show(PI.settings);
+		PI.save();
+	});
+	onWaiting.addEventListener("change", () => {
+		PI.settings.onWaiting = onWaiting.value;
+		show(PI.settings);
+		PI.save();
+	});
+	page.addEventListener("change", () => {
+		if (page.value) PI.settings.page = Number(page.value);
+		else delete PI.settings.page;
+		PI.save();
+	});
+</script>
+</body>
+</html>
